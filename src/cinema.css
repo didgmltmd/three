@@ -1,0 +1,126 @@
+.webgl #sky,.webgl #stars {display:none}
+.webgl #system {position:absolute; inset:0; transform:none; width:100%; height:100%; isolation:isolate}
+.webgl .orbiter {width:var(--size);height:var(--size);border-radius:50%}
+.webgl .orbiter span {
+  top:50%;left:50%;transform:translate(-50%,calc(-50% + var(--offset)));
+  font-size:clamp(12px,.86vw,16px);font-weight:550;
+  text-shadow:0 2px 3px black,0 0 9px #000,0 0 14px #000;
+  letter-spacing:.04em;
+}
+.webgl .orbiter:after {
+  content:'';position:absolute;inset:-6px; border:1px solid var(--gold);border-radius:50%;
+  opacity:0;transform:scale(1.18);transition:transform .32s,opacity .35s;
+}
+.webgl .orbiter:is(:hover,:focus-visible):after {opacity:.9;transform:scale(1)}
+.webgl .orbiter:active {scale:1}
+.webgl #stage:after {
+  content:''; position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#02040caa,transparent 19%,transparent 78%,#02040cb3),
+    radial-gradient(ellipse at 50% 52%,transparent 50%,#01030b55);
+}
+.webgl[data-mode=explore] #explore {
+  background:linear-gradient(90deg,#030512d6,transparent 49%);
+  opacity:var(--reveal,0);
+}
+.webgl.zoom #explore {background:none}
+#orbits:before {content:'';position:absolute;inset:auto 0 0;height:20dvh;background:linear-gradient(transparent,#02051096)}
+#map-guide,#map-tools,.orbit-controls,#transport {
+  position:absolute; bottom:max(4.5dvh,env(safe-area-inset-bottom));height:54px;
+  display:flex; align-items:center; gap:10px;
+}
+#map-guide {left:4.6vw;flex-direction:column;align-items:start;justify-content:center;gap:6px}
+#map-guide strong {font-size:19px;letter-spacing:-.03em}
+#map-guide span {color:#b7bdcc;font-size:13px}
+#map-tools {right:4.6vw}
+#map-tools button,.orbit-controls,#leave {
+  border:1px solid #f0f6ff33; background:#0a0d19ac; backdrop-filter:blur(18px);
+  box-shadow:0 6px 24px #01040c38
+}
+#map-tools button {--arrow:44px}
+#map-tools svg {width:20px}
+#map-tools button:hover,#leave:hover {border-color:#fff7}
+#names[aria-pressed=true] {color:var(--gold)}
+.orbit-controls {
+  left:50%;transform:translateX(-50%); width:auto;flex-wrap:nowrap;
+  border-radius:44px;padding:5px 9px 5px 5px;gap:0;white-space:nowrap;
+}
+#tour,#leave {display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px; height:42px;border-radius:30px;padding:0 20px}
+#tour {background:#f9d6a7;color:#21170c;font-weight:650;margin-right:5px}
+#tour:hover {background:#ffe5bf}
+#tour svg {width:19px}
+#motion,#speed {border:0;background:transparent}
+#motion svg {width:18px}
+#motion:hover,#speed:hover {background:#ffffff14}
+#speed {width:100px;font-size:14px;font-variant-numeric:tabular-nums}
+#speed:after {content:'';display:inline-block;width:6px;height:6px;rotate:45deg;border:solid currentColor;border-width:0 1px 1px 0;margin:0 2px 4px 10px}
+body:not(.webgl) :is(#map-tools,#map-guide) {display:none}
+header {transition:opacity .45s}
+.cinema header {opacity:0}
+.cinema #stage {cursor:default;pointer-events:none!important}
+#film:before,#film:after {content:'';position:absolute;width:100%;height:6dvh;background:#000;animation:matte .7s ease-out}
+#film:after {bottom:0}
+@keyframes matte {from {height:0}}
+#leave {position:absolute;right:4.6vw;top:9dvh}
+#leave svg {width:18px}
+.shot-title {position:absolute;bottom:15dvh;left:5vw;text-shadow:0 0 16px #000,0 1px 5px #000}
+.shot-title h2 {font-size:clamp(30px,3.1vw,64px);margin-top:12px;font-weight:550;letter-spacing:-.045em}
+#transport {left:5vw;width:90%;height:6dvh;bottom:0;z-index:1;gap:20px}
+#play-film {--arrow:min(36px,5.2dvh);border:none}
+#play-film svg {width:18px}
+#seek {pointer-events:auto; flex:1;min-width:0;cursor:pointer;appearance:none;height:32px;background:transparent}
+#seek::-webkit-slider-runnable-track {height:3px;background:linear-gradient(90deg,var(--gold) var(--time),#ffffff3d var(--time));border-radius:3px}
+#seek::-webkit-slider-thumb {appearance:none;background:var(--gold);width:11px;height:11px;margin-top:-4px;border-radius:50%}
+#elapsed {font:400 13px Outfit,sans-serif;min-width:87px;text-align:right;font-variant-numeric:tabular-nums}
+#launch,#crossing {
+  position:absolute;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;
+  white-space:nowrap;pointer-events:none;color:#e4e7f2;text-shadow:0 1px 6px #020414;
+}
+#launch {bottom:calc(max(4.5dvh,env(safe-area-inset-bottom)) + 66px);font-size:13px;gap:6px}
+#launch svg {width:17px;color:var(--gold);animation:descend 1.8s ease-in-out infinite}
+@keyframes descend {50% {translate:0 3px;opacity:.48}}
+body:not([data-mode="orbits"]) #launch,.cinema #launch,.flying #launch {display:none}
+#crossing {
+  bottom:max(6.8dvh,env(safe-area-inset-bottom));gap:18px;
+  font-size:15px;font-weight:550;animation:enter .25s ease-out
+}
+#crossing span {width:4em;text-align:right}
+#crossing span:last-child {text-align:left;color:var(--gold)}
+#crossing i {position:relative;height:2px;width:min(35vw,220px);background:#ffffff40}
+#crossing i:before,#crossing i:after {content:'';position:absolute;background:var(--gold)}
+#crossing i:before {height:100%;width:calc(var(--distance)*100%)}
+#crossing i:after {width:7px;height:7px;border-radius:50%;left:calc(var(--distance)*100%);top:50%;translate:-50% -50%;box-shadow:0 0 14px #ffbd64}
+#explore,#orbits {transition:opacity .24s}
+body.flying main section {opacity:0!important}
+body.flying main button {pointer-events:none}
+@media(pointer:coarse){
+  #launch span {display:none}
+  #launch:after {content:'위로 밀어 비행하세요'}
+}
+@media(max-width:950px){
+  #map-guide span {display:none}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  #launch {bottom:calc(4.5dvh + 115px)}
+  #map-guide {display:none}
+  #map-tools {bottom:calc(4.5dvh + 64px);height:auto;right:50%;transform:translateX(50%)}
+  #map-tools button {--arrow:37px}
+  #map-tools svg {width:18px}
+  #tour {font-size:14px;padding:0 15px}
+  #transport {gap:10px}
+  .webgl[data-mode=explore] #explore {
+    background:linear-gradient(transparent 40%,#040718bd 59%,#0306118f);
+  }
+  .webgl.zoom #explore {background:none}
+  .shot-title .eyebrow {justify-content:start}
+  .shot-title .eyebrow:after {display:none}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #launch {bottom:calc(2dvh + 48px);font-size:11px}
+  .orbit-controls {height:42px;bottom:2dvh}
+  #map-tools {bottom:2dvh;right:4vw;transform:none;height:42px}
+  #map-tools button {--arrow:33px}
+  #tour {height:34px;font-size:13px}
+  #map-guide {bottom:2dvh;height:42px}
+  #film:before,#film:after,#transport {height:10dvh}
+  #leave {top:12dvh}
+}

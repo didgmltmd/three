@@ -1,0 +1,20 @@
+{
+  "name": "orbit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/flight.mjs && node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "pretendard": "^1.3.9",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "vite": "^7.3.8"
+  }
+}
