@@ -6,7 +6,8 @@ import { planets } from './planets.js'
 import { makeFlight } from './flight.js'
 
 const mapNames = { earth: 'earth_daymap', venus: 'venus_atmosphere' }
-const maps = import.meta.env.BASE_URL + 'maps/'
+// CSS 변수 속 상대 URL은 스타일시트 위치를 기준으로 해석되므로 문서 기준으로 먼저 확정한다.
+const maps = new URL('maps/',document.baseURI).href
 const tilts = [-.12, .1, -.26, .27, .12, .39, -1.35, .34, .02]
 const colors = ['#d7d2c9','#ffca88','#6bb8ff','#ff9c65','#ffdfb9','#ffd294','#87f5fa','#6095ff','#ddddde']
 

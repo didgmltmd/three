@@ -6,12 +6,22 @@ const server=process.env.ORBIT_URL ? null : await preview({preview:{host:'127.0.
 const root=process.env.ORBIT_URL || server.resolvedUrls.local[0]
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try {
-  const page=await browser.newPage({viewport:{width:1366,height:768},hasTouch:true})
+  const page=await browser.newPage({viewport:{width:1366,height:768},hasTouch:true,
+    deviceScaleFactor:process.env.GITHUB_ACTIONS ? .65 : 1})
   page.setDefaultTimeout(18000)
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',msg=>{ if(msg.type()==='error') {console.error(msg.text());errors.push(msg.text())} })
-  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+  const maps=new Set()
+  page.on('response',r=>{
+    if(r.status()>=400)errors.push(r.url())
+    if(r.url().includes('/maps/')){
+      if(!r.url().startsWith(new URL('maps/',root).href))errors.push(r.url())
+      if(r.status()===304&&maps.has(r.url()))return
+      if(r.headers()['content-type']?.startsWith('image/'))maps.add(r.url())
+      else errors.push([r.url(),r.status(),r.headers()['content-type']])
+    }
+  })
   await page.addInitScript(()=>{
     const draw=WebGL2RenderingContext.prototype.drawElements
     window.draws=0
@@ -168,6 +178,7 @@ try {
   })
   await page.reload()
   await page.waitForSelector('#fallback .saturn')
+  assert.equal(maps.size,13)
   await page.tap('.choice:nth-child(3)')
   await page.waitForSelector('#fallback .earth')
   await page.goBack()
